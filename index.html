@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#ff4f81">
+<title>Happy Birthday ❤️</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#fff7fa;color:#333;overflow-x:hidden}
+#opening{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#fff;background:linear-gradient(135deg,#ff4f81,#9c3cff);transition:1s}
+#opening.hide{opacity:0;visibility:hidden}
+.opening-content{max-width:600px;animation:float 3s ease-in-out infinite}
+.emoji{font-size:70px}.opening-content h1,.hero h1,.title,.letter h3,.message h2{font-family:cursive}
+.opening-content h1{font-size:clamp(45px,10vw,80px)}
+.opening-content p{margin:15px 0 28px}
+button{border:0;border-radius:50px;padding:14px 28px;font-weight:bold;cursor:pointer}
+.open-btn,.share-btn{background:#fff;color:#ff4f81;box-shadow:0 10px 30px #0003}
+main{opacity:0;transition:1s}main.show{opacity:1}
+section{padding:85px 20px}.container{max-width:1050px;margin:auto}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;color:white;background:linear-gradient(#0006,#0008),url("assets/hero.jpg") center/cover}
+.hero .small{letter-spacing:4px;text-transform:uppercase}.hero h1{font-size:clamp(65px,14vw,130px);line-height:.9}.hero h3{font-size:25px;font-weight:normal}
+.scroll{display:inline-block;color:#fff;text-decoration:none;margin-top:40px}
+.title{text-align:center;font-size:clamp(42px,8vw,68px);margin-bottom:40px}
+.subtitle{text-align:center;color:#ff4f81;letter-spacing:2px;text-transform:uppercase;font-size:13px}
+#countdown,#gallery{background:#fff}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;max-width:700px;margin:auto}
+.time{padding:25px 10px;text-align:center;border-radius:20px;background:#fff0f5;box-shadow:0 10px 30px #ff4f811c}
+.time strong{display:block;font-size:45px;color:#ff4f81}.time span{font-size:12px;color:#888}
+#letter{background:#fff7fa}.envelope{max-width:600px;margin:auto;cursor:pointer}
+.cover{padding:55px 25px;text-align:center;background:#ff4f81;color:#fff;border-radius:25px;box-shadow:0 20px 50px #ff4f8140}
+.cover div{font-size:60px}.cover h3{font-size:38px}
+.letter{display:none;margin-top:18px;padding:35px;background:#fff;border-radius:25px;line-height:1.9;box-shadow:0 20px 50px #00000012}
+.letter.open{display:block}.signature{font-family:cursive;font-size:35px;color:#ff4f81;margin-top:20px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.gallery img{width:100%;height:320px;object-fit:cover;border-radius:22px;box-shadow:0 10px 30px #0001;transition:.5s}
+.gallery img:hover{transform:scale(1.04)}
+.message{text-align:center;background:#fff1f6}
+.message h2{font-size:65px;color:#ff4f81}.message p{max-width:750px;margin:auto;line-height:1.9}
+#share{text-align:center;background:#30232a;color:#fff}.share-btn{margin-top:20px}
+footer{text-align:center;padding:25px;background:#1d1519;color:#aaa;font-size:12px}
+#music-btn{position:fixed;right:20px;bottom:20px;width:52px;height:52px;padding:0;background:#ff4f81;color:#fff;font-size:20px;z-index:999}
+.heart{position:fixed;bottom:-30px;pointer-events:none;z-index:5;animation:heart 7s linear forwards}
+.confetti{position:fixed;top:-20px;z-index:10000;pointer-events:none;animation:fall 4s linear forwards}
+@keyframes float{50%{transform:translateY(-12px)}}@keyframes heart{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+@media(max-width:700px){.countdown{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:1fr 1fr}.gallery img{height:230px}}
+@media(max-width:450px){.gallery{grid-template-columns:1fr}.gallery img{height:340px}}
+</style>
+</head>
+<body>
+
+<div id="opening">
+  <div class="opening-content">
+    <div class="emoji">🎁</div>
+    <h1>Ada Kejutan!</h1>
+    <p>Seseorang telah menyiapkan sesuatu yang spesial untukmu...</p>
+    <button class="open-btn" onclick="openWebsite()">Buka Sekarang 💖</button>
+  </div>
+</div>
+
+<main id="main">
+<section class="hero">
+  <div>
+    <div class="small">Today is your special day</div>
+    <h1>Happy Birthday</h1>
+    <h3 id="name">Nama Kamu 🎂</h3>
+    <a class="scroll" href="#countdown">↓ Scroll ke bawah ↓</a>
+  </div>
+</section>
+
+<section id="countdown">
+  <div class="container">
+    <div class="subtitle">Special Moment</div>
+    <h2 class="title">Menuju Hari Spesial 🎂</h2>
+    <div class="countdown">
+      <div class="time"><strong id="days">00</strong><span>Hari</span></div>
+      <div class="time"><strong id="hours">00</strong><span>Jam</span></div>
+      <div class="time"><strong id="minutes">00</strong><span>Menit</span></div>
+      <div class="time"><strong id="seconds">00</strong><span>Detik</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="letter">
+  <div class="container">
+    <div class="subtitle">For You</div>
+    <h2 class="title">Ada Surat Untukmu 💌</h2>
+    <div class="envelope" onclick="openLetter()">
+      <div class="cover"><div>💌</div><h3>Klik untuk membuka</h3><p>Ada sesuatu yang ingin aku sampaikan...</p></div>
+      <div class="letter" id="letterBox">
+        <p>Hai <strong id="letterName">Nama Kamu</strong> ❤️</p>
+        <p>Selamat ulang tahun! 🎂</p>
+        <p>Maaf buat perilaku aku yang nyakitin kamu, maaf selalu ngerepotin kamu, I'm so lucky have you.</p>
+        <p>Jangan bosen sama aku, jangan jauh sama aku, tetep sama aku, aku cukup berantakan apalagi kalau engga sama kamu.</p>
+        <p>I love you sayang.</p>
+        <p>Aku mau ucapin banyak terimakasih buat selama ini, terimakasih udah jalan sejauh ini, terimakasih udah nerima kurang lebihnya aku, terimakasih buat semua yang kamu kasih ke aku sama zhafran, Terimakasih sudah menjadi seseorang yang begitu berarti buat aku sama zhafran.</p>
+        <p>Selamat Ulang Tahun sayang, semoga diberi kesehatan selalu dan semoga semua keinginan baik kamu dan kita disegerakan  ✨</p>
+        <p>Happy selalu yah sayang.</p>
+        <div class="signature">With Love ❤️</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="container">
+    <div class="subtitle">Our Memories</div>
+    <h2 class="title">Kenangan 📸</h2>
+    <div class="gallery">
+      <img src="assets/photo1.jpg" alt="Kenangan 1">
+      <img src="assets/photo2.jpg" alt="Kenangan 2">
+      <img src="assets/photo3.jpg" alt="Kenangan 3">
+      <img src="assets/photo4.jpg" alt="Kenangan 4">
+      <img src="assets/photo5.jpg" alt="Kenangan 5">
+      <img src="assets/photo6.jpg" alt="Kenangan 6">
+    </div>
+  </div>
+</section>
+
+<section class="message">
+  <div class="container">
+    <h2>One More Thing... ✨</h2>
+    <p>Kalau hari ini kamu merasa biasa saja, ingat satu hal:<br><br><strong>Kamu sangat berarti bagi aku dan zhafran.</strong><br><br>Jadi jangan lupa tersenyum hari ini. Karena dunia menjadi sedikit lebih indah sejak kamu ada di dalamnya. ❤️</p>
+  </div>
+</section>
+
+<section id="share">
+  <div class="container">
+    <h2 class="title">Bagikan Momen Ini ❤️</h2>
+    <p>Kalau kamu suka kejutan ini, bagikan ke orang spesialmu.</p>
+    <button class="share-btn" onclick="shareWebsite()">🔗 Bagikan Website</button>
+  </div>
+</section>
+</main>
+
+<footer>Made with ❤️ for someone special</footer>
+
+<audio id="music" loop><source src="assets/music.mp3" type="audio/mpeg"></audio>
+<button id="music-btn" onclick="toggleMusic()">🔇</button>
+
+<script>
+const CONFIG={
+  name:"Mama Zhafran (Istriku Tercinta)",
+  birthday:"2026-08-29T00:00:00"
+};
+
+document.addEventListener("DOMContentLoaded",()=>{
+  document.title=`Happy Birthday ${CONFIG.name} ❤️`;
+  document.getElementById("name").textContent=CONFIG.name+" 🎂";
+  document.getElementById("letterName").textContent=CONFIG.name;
+});
+
+function openWebsite(){
+  document.getElementById("opening").classList.add("hide");
+  document.getElementById("main").classList.add("show");
+  startMusic();createConfetti();createHearts();
+}
+const music=document.getElementById("music");
+const musicBtn=document.getElementById("music-btn");
+function startMusic(){
+  music.play().then(()=>{musicBtn.textContent="🎵"}).catch(()=>{});
+}
+function toggleMusic(){
+  if(music.paused){music.play();musicBtn.textContent="🎵"}
+  else{music.pause();musicBtn.textContent="🔇"}
+}
+const target=new Date(CONFIG.birthday).getTime();
+function countdown(){
+  let d=target-Date.now();
+  if(d<0)d=0;
+  document.getElementById("days").textContent=String(Math.floor(d/86400000)).padStart(2,"0");
+  document.getElementById("hours").textContent=String(Math.floor(d/3600000)%24).padStart(2,"0");
+  document.getElementById("minutes").textContent=String(Math.floor(d/60000)%60).padStart(2,"0");
+  document.getElementById("seconds").textContent=String(Math.floor(d/1000)%60).padStart(2,"0");
+}
+countdown();setInterval(countdown,1000);
+
+function openLetter(){
+  document.getElementById("letterBox").classList.toggle("open");
+  if(document.getElementById("letterBox").classList.contains("open"))createConfetti();
+}
+function createConfetti(){
+  const icons=["🎉","✨","🎊","❤️","💖","⭐"];
+  for(let i=0;i<70;i++){
+    const e=document.createElement("div");e.className="confetti";
+    e.textContent=icons[Math.floor(Math.random()*icons.length)];
+    e.style.left=Math.random()*100+"vw";
+    e.style.fontSize=12+Math.random()*18+"px";
+    e.style.animationDuration=2+Math.random()*4+"s";
+    document.body.appendChild(e);
+    setTimeout(()=>e.remove(),6500);
+  }
+}
+function createHearts(){
+  setInterval(()=>{
+    const e=document.createElement("div");e.className="heart";
+    e.textContent=["❤️","💕","💗","💖"][Math.floor(Math.random()*4)];
+    e.style.left=Math.random()*100+"vw";
+    e.style.fontSize=15+Math.random()*25+"px";
+    document.body.appendChild(e);
+    setTimeout(()=>e.remove(),8000);
+  },900);
+}
+async function shareWebsite(){
+  const data={title:`Happy Birthday ${CONFIG.name} ❤️`,text:`Ada kejutan ulang tahun spesial untuk ${CONFIG.name} 🎂❤️`,url:location.href};
+  if(navigator.share){
+    try{await navigator.share(data)}catch(e){}
+  }else{
+    try{await navigator.clipboard.writeText(location.href);alert("Link website berhasil disalin! 🔗❤️")}
+    catch(e){prompt("Salin link ini:",location.href)}
+  }
+}
+</script>
+</body>
+</html>
